@@ -29,6 +29,14 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build for smoke test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: bdh-aec:test
+      - name: Smoke test (ffmpeg features + startup time)
+        run: docker run --rm --cpus 1 --entrypoint python3 bdh-aec:test /app/smoke_test.py
       - name: bdh-aec
         id: build
         uses: docker/build-push-action@v6
